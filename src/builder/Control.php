@@ -54,6 +54,8 @@ class Control
      */
     public $classes;
 
+    public $condition;
+
     private function __construct()
     {
         $this->init();
@@ -207,6 +209,17 @@ class Control
     public function setClasses(array $classes)
     {
         $this->classes = $classes;
+        return $this;
+    }
+
+    /**
+     * Example: data.some_column === 'somevalue'
+     * @param $condition
+     * @return $this
+     */
+    public function setCondition($condition)
+    {
+        $this->condition = $condition;
         return $this;
     }
 }
