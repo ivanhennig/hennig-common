@@ -19,11 +19,12 @@ trait HasSaveFunctions
      */
     public function save($params)
     {
+        $query = $this->beforeGetData($this->getModel());
         /** @var Model $model */
         if (empty($params['_id'])) {
-            $model = $this->getModel()->make();
+            $model = $query->make();
         } else {
-            $model = $this->getModel()->find($params['_id']);
+            $model = $query->find($params['_id']);
         }
 
         if (empty($model)) {
