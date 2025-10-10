@@ -19,7 +19,7 @@ trait HasSaveFunctions
      */
     public function save($params)
     {
-        $builder = $this->getModel();
+        $builder = $this->beforeGetData($this->getModel());
         $pk_name = $builder->getModel()->getKeyName();
 
         if (empty($params[$pk_name])) {
